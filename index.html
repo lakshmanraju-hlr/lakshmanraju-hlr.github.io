@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hemanth Lakshmanraju — Product Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0f0e;
+      --paper: #f5f2eb;
+      --cream: #ede9de;
+      --accent: #c84b2f;
+      --accent2: #2f6ec8;
+      --muted: #7a7567;
+      --rule: #d8d3c8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245, 242, 235, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 4rem;
+      gap: 4rem;
+      padding-top: 5rem;
+    }
+
+    .hero-left {
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.85rem 2rem;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-right {
+      animation: fadeUp 0.9s 0.2s ease both;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      align-self: center;
+    }
+
+    .stat-cell {
+      background: var(--paper);
+      padding: 2.2rem 1.8rem;
+      transition: background 0.2s;
+    }
+
+    .stat-cell:hover { background: var(--cream); }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section {
+      padding: 7rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience { background: var(--cream); }
+
+    .exp-grid {
+      display: grid;
+      gap: 0;
+      border: 1px solid var(--rule);
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.2s;
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+    .exp-item:hover { background: var(--paper); }
+
+    .exp-meta {
+      padding: 2.5rem;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-company {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .exp-period {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .exp-loc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .exp-content { padding: 2.5rem; }
+
+    .exp-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.01em;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-left: 1.2rem;
+      position: relative;
+      font-weight: 300;
+    }
+
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 0.05em;
+    }
+
+    .highlight { color: var(--ink); font-weight: 500; }
+
+    /* ─── IMPACT ─── */
+    #impact {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    #impact .section-title { color: var(--paper); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .impact-card {
+      background: var(--ink);
+      padding: 3rem 2.5rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .impact-card:hover::after { width: 100%; }
+    .impact-card:hover { background: #1a1916; }
+
+    .impact-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      color: var(--paper);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-val span { color: var(--accent); }
+
+    .impact-desc {
+      font-size: 0.85rem;
+      color: rgba(245,242,235,0.55);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills { background: var(--paper); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .skill-group {
+      background: var(--paper);
+      padding: 2.5rem;
+      transition: background 0.2s;
+    }
+
+    .skill-group:hover { background: var(--cream); }
+
+    .skill-group-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 400;
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      padding: 0.35rem 0.8rem;
+      letter-spacing: 0.02em;
+      transition: all 0.2s;
+    }
+
+    .tag:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* ─── EDUCATION ─── */
+    #education { background: var(--cream); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .edu-card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .edu-card:hover { background: var(--paper); }
+
+    .edu-degree {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .edu-school {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-field {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding: 8rem 4rem;
+    }
+
+    #contact .section-title { color: var(--paper); margin-bottom: 1rem; }
+
+    .contact-sub {
+      color: rgba(245,242,235,0.5);
+      font-size: 1rem;
+      font-weight: 300;
+      margin-bottom: 3rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.25s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0a0a09;
+      color: rgba(245,242,235,0.25);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem 3rem;
+        min-height: auto;
+        gap: 3rem;
+      }
+
+      .hero-right { grid-template-columns: 1fr 1fr; }
+
+      section { padding: 4rem 1.5rem; }
+
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-meta { border-right: none; border-bottom: 1px solid var(--rule); padding: 1.5rem; }
+      .exp-content { padding: 1.5rem; }
+
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+
+      .contact-links { flex-direction: column; align-items: center; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-right { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Hemanth L.</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Senior Product Manager · Newark, CA</p>
+      <h1 class="hero-name">Hemanth<br><em>Lakshmanraju</em></h1>
+      <p class="hero-bio">
+        Product leader with 7+ years building data-driven platforms at Petco, Johnson &amp; Johnson, and Walmart. I turn ambiguous opportunities into shipped products — pricing engines, self-service tools, and discovery features — with measurable impact measured in millions.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="mailto:lakshmanraju.h@gmail.com" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-cell">
+        <div class="stat-num">$8<span>.2M</span></div>
+        <div class="stat-label">Revenue captured Q1</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$23<span>M</span></div>
+        <div class="stat-label">Annualized savings</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$175<span>M+</span></div>
+        <div class="stat-label">Incremental revenue</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">95<span>%</span></div>
+        <div class="stat-label">On-time delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-num">01 /</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+
+    <div class="exp-grid">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Petco</div>
+          <div class="exp-period">Jan 2024 – Present</div>
+          <div class="exp-loc">Remote</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-title">Senior Product Manager</div>
+          <ul class="exp-bullets">
+            <li>Defined vision and launched a dynamic <span class="highlight">Pricing Engine</span>, capturing <span class="highlight">$8.2M of a $10M opportunity</span> in Q1 by establishing north star metrics and sequencing features strategically.</li>
+            <li>Built a <span class="highlight">Promo Lifecycle Management</span> platform with native A/B testing, delivering <span class="highlight">$23M in annualized savings</span> through faster merchant experimentation.</li>
+            <li>Led cross-functional squad (Eng, Design, Analytics, QA) achieving <span class="highlight">95% on-time delivery</span> across multi-quarter roadmap initiatives.</li>
+            <li>Designed a tariff-response pricing strategy sustaining <span class="highlight">22% gross margins</span> during macroeconomic volatility using real-time cost/margin signals.</li>
+            <li>Shipped competitive intelligence features driving a <span class="highlight">25% week-over-week margin improvement</span> through continuous data-driven price optimization.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Johnson &amp; Johnson</div>
+          <div class="exp-period">Apr 2021 – Jun 2023</div>
+          <div class="exp-loc">San Francisco, CA</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-title">Senior Product Owner</div>
+          <ul class="exp-bullets">
+            <li>Owned end-to-end lifecycle of <span class="highlight">ServiceApp</span>, shifting high-effort on-site visits to self-service flows — reduced field engineer visits by <span class="highlight">80%</span>, saving <span class="highlight">$2.3M annually</span>.</li>
+            <li>Collapsed an <span class="highlight">18-step calibration workflow to 3 steps</span>, improving efficiency by 84% and recovering <span class="highlight">5,680 labor hours/year</span>.</li>
+            <li>Applied log data analysis and fault pattern modeling to build automated alerting, reducing device failures by <span class="highlight">56%</span>.</li>
+            <li>Navigated FDA compliance to ship a next-generation bronchoscopy device, driving adoption across target hospital networks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Walmart eCommerce</div>
+          <div class="exp-period">Jul 2019 – Mar 2021</div>
+          <div class="exp-loc">Sunnyvale, CA</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-title">Product Manager</div>
+          <ul class="exp-bullets">
+            <li>Led zero-to-one development of the <span class="highlight">Recipes feature</span>, driving <span class="highlight">$70M+ ARR</span> by increasing average order value 14% and basket size 34%.</li>
+            <li>Partnered with UK Government &amp; NHS to ship a <span class="highlight">COVID-19 priority grocery delivery</span> initiative in weeks — scaled to <span class="highlight">500K+ vulnerable users</span>, generating $105M+ in incremental revenue.</li>
+            <li>Owned KPI/OKR framework for search ads platform, driving <span class="highlight">5.4% incremental revenue growth ($9M media profit)</span> through data-backed optimization.</li>
+            <li>Shipped <span class="highlight">Search Brand Amplifiers</span> achieving a 5% CTR; ran A/B experimentation program reducing user drop-offs by 20%.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <div class="section-header reveal">
+      <span class="section-num" style="color:rgba(200,75,47,0.7)">02 /</span>
+      <h2 class="section-title">Impact by Numbers</h2>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="impact-val">$175<span>M+</span></div>
+        <div class="impact-desc">Total incremental revenue influenced across Walmart &amp; J&amp;J products</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-val">80<span>%</span></div>
+        <div class="impact-desc">Reduction in field engineer visits through self-service flows at J&amp;J</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-val">$25<span>M+</span></div>
+        <div class="impact-desc">Annualized savings from Petco Pricing Engine and Promo platform</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-val">84<span>%</span></div>
+        <div class="impact-desc">Efficiency gain by streamlining 18-step calibration workflow to 3 steps</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-val">500<span>K+</span></div>
+        <div class="impact-desc">Vulnerable users served via Walmart–NHS COVID-19 priority delivery</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-val">95<span>%</span></div>
+        <div class="impact-desc">On-time delivery rate across multi-quarter roadmaps at Petco</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <span class="section-num">03 /</span>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming &amp; Query</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">R</span>
+          <span class="tag">Java</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express.js</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Databases &amp; Cloud</div>
+        <div class="skill-tags">
+          <span class="tag">BigQuery</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Redshift</span>
+          <span class="tag">Azure</span>
+          <span class="tag">Oracle</span>
+          <span class="tag">Vertica</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Business Intelligence</div>
+        <div class="skill-tags">
+          <span class="tag">Tableau</span>
+          <span class="tag">Looker</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Adobe Analytics</span>
+          <span class="tag">Quicksight</span>
+          <span class="tag">Amplitude</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Product &amp; Design</div>
+        <div class="skill-tags">
+          <span class="tag">Jira</span>
+          <span class="tag">Confluence</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Miro</span>
+          <span class="tag">Productboard</span>
+          <span class="tag">Git / GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header reveal">
+      <span class="section-num">04 /</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">MBA</div>
+        <div class="edu-school">BITS Pilani University</div>
+        <div class="edu-field">Master of Business Administration, Finance — India</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">MS, Data Analytics</div>
+        <div class="edu-school">Northeastern University</div>
+        <div class="edu-field">Master of Science, Data Analytics — Boston, MA</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">BE, Engineering</div>
+        <div class="edu-school">Visvesvaraya Technological University</div>
+        <div class="edu-field">Bachelor of Engineering, Electronics &amp; Communication — India</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal" style="justify-content:center; border-bottom:none; margin-bottom:1rem;">
+      <h2 class="section-title">Let's Connect</h2>
+    </div>
+    <p class="contact-sub reveal">
+      Open to senior PM and leadership opportunities. Reach out for a conversation about product strategy, pricing systems, or anything in between.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:lakshmanraju.h@gmail.com" class="contact-link">✉ Email</a>
+      <a href="https://linkedin.com/in/hemanthlraju" target="_blank" class="contact-link">↗ LinkedIn</a>
+      <a href="tel:8572501035" class="contact-link">☎ 857-250-1035</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Hemanth Lakshmanraju · Built for job search · Newark, CA</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
